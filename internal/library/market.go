@@ -149,6 +149,7 @@ var featured = []MarketServer{
 		"Jira issues and Confluence pages from Atlassian Cloud.", true),
 	figmaServer(),
 	figmaDesktopServer(),
+	juiceServer(),
 	remoteServer("supabase", "Supabase", "Supabase", gh("supabase"), "https://mcp.supabase.com/mcp",
 		"Manage Supabase projects: tables, SQL, migrations, logs and edge functions.", true),
 	remoteServer("stripe", "Stripe", "Stripe", gh("stripe"), "https://mcp.stripe.com",
@@ -362,6 +363,19 @@ func figmaDesktopServer() MarketServer {
 		"Figma's desktop app's own MCP server, open to any agent. Figma must be open, with Dev Mode's \"Enable desktop MCP server\" on.", false)
 }
 
+// juiceServer is MagicPath's Juice (tryjuice.ai/platform/docs/agents): a
+// design model that answers a brief with one finished HTML page and its own
+// images. Streamable HTTP at api.tryjuice.ai/mcp, signed in in the browser
+// with OAuth (PKCE, dynamic client registration, scope mcp:tools), no API
+// key. Every design it makes spends the account's prepaid credits, so, like
+// Magpie Image, no agent is given it unless it is picked for it.
+func juiceServer() MarketServer {
+	m := remoteServer("juice", "Juice", "MagicPath", gh("MagicPathAI"), "https://api.tryjuice.ai/mcp",
+		"Design a website, app screen, email or slides from a brief with MagicPath's design model: one finished HTML page with its own images. Each design spends Juice credits.", true)
+	m.OptIn = true
+	return m
+}
+
 // selfCommand is the server's command and env for this magpie: its binary
 // by full path, and the gateway's address when it isn't the default one.
 func selfCommand(s *Server) {
@@ -395,6 +409,7 @@ var homepages = map[string]string{
 	"vercel":          "https://vercel.com/docs/mcp/vercel-mcp",
 	"neon":            "https://neon.com/docs/ai/neon-mcp-server",
 	"coderabbit":      "https://docs.coderabbit.ai/api/mcp",
+	"juice":           "https://tryjuice.ai/platform/docs/agents",
 	"cloudflare-docs": "https://github.com/cloudflare/mcp-server-cloudflare",
 	"microsoft-learn": "https://github.com/MicrosoftDocs/mcp",
 	"huggingface":     "https://huggingface.co/settings/mcp",
